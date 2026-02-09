@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "SAFRA",
+    "slug": "safra",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#E91E63"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.safra.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SAFRA needs your location to book rides and provide emergency services.",
+        "NSLocationAlwaysUsageDescription": "SAFRA needs your location for real-time ride tracking and SOS features.",
+        "NSCameraUsageDescription": "SAFRA needs camera access for profile photos and document uploads.",
+        "NSPhotoLibraryUsageDescription": "SAFRA needs photo library access for profile photos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#E91E63"
+      },
+      "package": "com.safra.app",
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SEND_SMS",
+        "android.permission.CALL_PHONE",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-image-picker",
+      "expo-asset",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a1eb4b19-e075-440a-a4fe-15c10e96244f"
+      }
+    },
+    "owner": "bhuvan_teja"
+  }
+}

@@ -1,0 +1,569 @@
+1
+CHAPTER 5  
+    IMPLEMENTATION  
+The implementation of the ReliefConnect – Donor and NGO Web Application  was carried 
+out in a structured and modular manner, focusing on scalability, security, and ease of use. The 
+project was developed as a modern web application using React with TypeScript  for the 
+frontend and Supabase  as the backend service. The system enab les donors to view NGO 
+requirements and make donations, while NGOs can manage their needs, donations, and 
+public profiles.  
+The project began with setting up the core project structure using Vite, a fast frontend build 
+tool. The source code was organized in to logical directories such as pages/ for routing -based 
+components, components/ for reusable UI elements, integrations/ for backend configuration, 
+and supabase/ for database schema and security policies. This modular structure improves 
+maintainability and allows easy future expansion.  
+The frontend was implemented as a Single Page Application (SPA)  using React. Routing 
+between pages such as Home, NGO Directory, NGO Needs, Donor Dashboard, and NGO 
+Dashboard was handled inside the main application component. E ach page was designed as 
+an independent React component, enabling separation of concerns and reusable logic.  
+For backend services, Supabase  was used to manage authentication, database operations, and 
+storage. User authentication was implemented using Supab ase Auth, allowing secure login 
+and session management. The database was designed using PostgreSQL, with tables such as 
+profiles, ngos, ngo_needs, donations, gallery, and testimonials. These tables were created 
+using SQL migration files located in the supa base/migrations/ directory.  
+A key part of the implementation is Row -Level Security (RLS) . RLS policies were applied 
+to ensure that donors can only view their own donation records, while NGOs can manage 
+only their respective needs and donation entries. Role -based access was implemented using a 
+user_roles table and helper SQL functions, providing strong data protection and controlled 
+access.  
+The donation workflow was implemented through a Donation Bucket  feature, where donors 
+can select multiple NGO needs bef ore confirming a donation. Once confirmed, donation 
+details are stored in the database and reflected in both donor and NGO dashboards. Although 
+real payment gateway processing is not directly implemented, the system architecture 
+supports easy integration w ith services like Stripe or Razorpay.  
+The user interface was styled using Tailwind CSS  along with shadcn/ui  and Radix UI  
+components. This combination ensured a modern, responsive, and accessible interface. 
+Common UI components such as navigation bars, butt ons, cards, modals, and forms were 
+reused across the application to maintain consistency.  
+After successful local testing, the application was prepared for deployment. Since the 
+frontend is static, it can be deployed on platforms such as Vercel or Netlify, while Supabase 
+acts as the hosted backend. Environment variables were used to securely manage Supabase 
+credentials.  
+
+=== PAGE {} ===
+
+2
+In the final phase, the system was tested for usability, data integrity, and role -based access. 
+All modules functioned as expected, providin g a smooth user experience for both donors and 
+NGOs. The modular architecture allows future enhancements such as real -time notifications, 
+payment gateway integration, and advanced analytics.  
+5.1 Technology Used  
+The development of the ReliefConnect web appl ication involved several modern 
+technologies. Each played a critical role in building a secure, scalable, and user -friendly 
+system.  
+1. React (Frontend Library)  
+React was used to build the user interface as a Single Page Application. It enabled 
+component -based development, efficient state management, and dynamic rendering of 
+content such as NGO listings, donation history, and dashboards.  
+2. TypeScript  
+TypeScript was used along with React to introduce static typing. This improved code 
+reliability, reduced run time errors, and made the project easier to maintain as it scaled.  
+3. Vite (Build Tool)  
+Vite was used for project setup and development. It provided a fast development server, 
+instant hot module replacement, and optimized production builds.  
+4. Supabase (Ba ckend -as-a-Service)  
+Supabase served as the complete backend solution, offering:  
+ PostgreSQL database  
+ User authentication  
+ Secure storage  
+ Row -Level Security (RLS)  
+It eliminated the need for a custom backend server while maintaining full control over data.  
+5. PostgreSQL Database  
+PostgreSQL was used to store structured data such as users, NGOs, needs, donations, 
+galleries, and testimonials. Its relational design ensured data consistency and efficient 
+querying.  
+6. Row -Level Security (RLS)  
+RLS policies were implem ented at the database level to enforce role -based access control. 
+This ensured donors and NGOs could only access data relevant to their roles.  
+7. Tailwind CSS  
+Tailwind CSS was used for styling the application. Its utility -first approach allowed rapid UI 
+development with responsive and consistent layouts.  
+
+=== PAGE {} ===
+
+3
+8. shadcn/ui & Radix UI  
+These libraries provided accessible and reusable UI components built on top of Tailwind 
+CSS, improving UI consistency and accessibility compliance.  
+9. Supabase Authentication  
+Supabase Auth was used to handle user sign -up, login, and session management securely, 
+eliminating the need for custom authentication logic.  
+10. Git & GitHub (Version Control)  
+Git was used for version control, while GitHub hosted the repository. This enabl ed safe code 
+management, version tracking, and collaboration.  
+11. Web Accessibility Standards  
+The UI design follows WCAG accessibility principles, ensuring readable typography, 
+keyboard navigation, and responsive layouts.  
+12. Deployment Environment  
+The fro ntend is deployable on modern hosting platforms such as Vercel or Netlify, while 
+Supabase provides a cloud -hosted backend with high availability.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+=== PAGE {} ===
+
+4
+5.2 Frontend Design  
+ 
+ 
+ 
+Figure 5.1Home Page  
+This image showcases the homepage of ReliefConnect, a comprehensive digital humanitarian 
+platform developed to transform the way social support and charitable giving are organized 
+and delivered. The platform serves as a centralized bridge between donors, volunteers, and 
+verified non -governmen tal organizations (NGOs), creating a transparent and efficient 
+ecosystem for social impact. Through ReliefConnect, users can directly contribute essential 
+resources such as food, clothing, medicines, educational materials, and daily necessities to 
+NGOs tha t work with underprivileged communities. The system is designed with a user -
+friendly interface that includes structured navigation modules like the NGO Directory for 
+exploring registered organizations, the NGO Needs section for viewing real -time requiremen ts, 
+the Gallery for showcasing impact stories and activities, and the Donate Now feature for 
+enabling quick and secure contributions.  
+ 
+The platform emphasizes trust, accountability, and transparency by presenting verified 
+NGO profiles, structured donation flows, and impact indicators such as the number of NGOs 
+onboarded, total donations made, and satisfied donors. The tagline “Connecting Hearts, 
+Transforming Lives ” symbolizes the emotional and social connection created between 
+contributors and beneficiaries, highlighting the platform ’s focus on empathy -driven 
+technology. Visually, the design combines impactful imagery with modern UI elemen ts to 
+create an emotionally engaging yet professional digital experience that motivates social 
+participation. ReliefConnect is not merely a donation website; it represents a scalable social 
+infrastructure that integrates technology with humanitarian values , promoting community 
+engagement, responsible giving, and sustainable social development. By digitizing the 
+donation ecosystem, the platform reduces inefficiencies, increases outreach, and ensures that 
+help reaches the right people at the right time, makin g it a powerful model for technology -
+enabled socialtransformation.  
+
+
+=== PAGE {} ===
+
+5
+ 
+Figure 5.2 Footer and Navigation   
+The footer is implemented as a shared, reusable React component included on every route; it 
+contains quick links (NGO Directory, View NGO Needs, Donate N ow, Gallery, About Us), 
+contact information, and social icons. Link targets use the same router links as the header so 
+navigation preserves SPA behavior and tracking hooks. The footer reads some global statistics 
+for a small summary block and pulls contact  details from a configuration table (or environment -
+provided constants) so content can be updated without redeploying the frontend. Styling and 
+responsive layout are handled with Tailwind utility classes, ensuring the footer collapses 
+cleanly on small scre ens while keeping all links accessible.  
+ 
+ 
+5.3 Donor Registration Module  
+The donor sign -up is implemented as a lightweight registration component that captures full 
+name, email and password (with confirmation). After client -side validation, the component 
+creates a Supabase Auth account, then writes the donor ’s profile details into the profiles table 
+(linked to the auth.users UUID). The signup flow automatically assigns the donor role so front -
+end route guards and RLS policies can distinguish donor users fro m NGO users. Profile 
+creation also sets default preferences and a blank avatar URL; donors can later update these 
+fields via their Profile tab which triggers a PA TCH to the profiles table and, if applicable, 
+uploads an avatar to Supabase Storage.  
+ 
+
+
+=== PAGE {} ===
+
+6
+ 
+ 
+5.4 D onor Login Module  
+The Donor login flow mirrors the NGO login but resolves donor -specific state from the profiles 
+table after authenticating with Supabase. Successful login sets the application auth context and 
+caches the donor ’s basic profile data for use across pages (Donation Bucket, Dashboard, 
+Checkout). Session persistence is handled by Supabase session tokens so the app keeps the 
+donor logged in across reloads. The login UI also provides “Forgot Password ” functionality 
+that invokes Supabase password re set flows and communicates next steps to the user via inline 
+alerts.  
+ 
+ 
+5.5 Donor Dashboard – Donation History  
+The Donor Dashboard is a private React route that queries the donations table and related 
+ngo_needs rows to build a donor -centric donation histor y list. Each donation card shows item 
+name, category, recipient NGO, date, and a status badge (e.g., pending, completed). The 
+dashboard query is filtered using the authenticated user ’s ID so the UI only receives that 
+donor ’s records; this mirrors the Row -Level Security (RLS) policies configured in the database. 
+The component supports pagination and optimistic updates (for status changes) using React 
+Query, and it links each donation to an NGO profile page so donors can follow up or view 
+impact photos stored  in the gallery table.  
+
+
+=== PAGE {} ===
+
+7
+ 
+ 
+ 
+5.6 NGO Registration Module  
+The NGO registration form is a controlled React form component that collects NGO metadata 
+(name, email, phone, address, description) and credentials (password + confirm). On submit 
+the component first validates input (required fields, phone pattern, passwo rd match) on the 
+client, then calls Supabase Auth to create the auth user and inserts a corresponding row into the 
+ngos table with role metadata. Role assignment and initial RLS -safe entries are handled by the 
+server -side migrations (supabase/migrations) s o that newly created NGO records are 
+automatically scoped to the correct role. The UI provides inline validation messages and 
+success/error feedback; uploaded logos or documents (if provided) are saved to Supabase 
+Storage and their URLs recorded in the ngo s table.  
+ 
+ 
+ 
+5.7 NGO Login Module  
+The NGO login page uses Supabase Auth to authenticate NGO accounts and establish a secure 
+session. The login component submits credentials to the Supabase client and, on success, 
+queries the ngos and profiles tables to hyd rate the global user state (role, NGO id, contact 
+details). Post -login the user is redirected to the NGO Dashboard where they can create new 
+ngo_needs, view incoming donations, and update their NGO profile. The login UI includes 
+accessibility -friendly form  labels, a password visibility toggle, and client -side handling of 
+common errors (wrong password, unconfirmed account) with clear messages pulled from the 
+Supabase response . 
+
+
+=== PAGE {} ===
+
+8
+ 
+ 
+                        5.8 NGO Dashboard Implementation (Registered NGO Profil e) 
+The NGO Dashboard represents the authenticated profile view for a registered NGO within the 
+ReliefConnect platform. After successful login, the NGO is redirected to this dashboard, which 
+serves as the central control panel for managing all NGO -related a ctivities. The header section 
+displays the NGO name and registered email ID, confirming the active session, along with a 
+secure logout option managed through Supabase Authentication.  
+The dashboard provides a summarized overview using information cards that display Active 
+Needs , Donations Received , and Pending Pickups . These values are dynamically fetched 
+from the backend database tables (ngo_needs and donations) and filtered using the NGO ’s 
+unique identifier. This real -time summary enables NGOs to quickly assess their current 
+operational status.  
+Below the summary section, the dashboard includes a tab -based interface with modules such 
+as Manage Needs , Incoming Donations , and Donors . The Manage Needs  section allows 
+NGOs to create, update, or deactivate posted needs. Each listed need displays essential 
+information such as item name, category, quantity, urgency level, and current status 
+(Active/Inactive). The Add Need  functionality enables N GOs to post new requirements, which 
+are instantly made visible to donors through the NGO Needs module.  
+The dashboard strictly follows role-based access control  enforced using Supabase Row -Level 
+Security (RLS), ensuring that NGOs can only view and manage th eir own data. The UI is 
+implemented using reusable React components styled with Tailwind CSS and shadcn/ui, 
+providing a clean, responsive, and intuitive experience. This dashboard plays a critical role in 
+enabling NGOs to efficiently manage their requests and track donor engagement within the 
+ReliefConnect system.  
+
+
+=== PAGE {} ===
+
+9
+ 
+ 
+    Figure 5.9 NGO Directory Implementation  
+The NGO Directory page provides a centralized and organized listing of all NGOs registered 
+on the ReliefConnect  platform. This module helps donors discover verified NGOs and 
+understand their missions before making a contribution. The directory retrieves NGO 
+information from the ngos table in the Supabase database and presents it in a card -based layout 
+for easy read ability and navigation. The page includes a search feature that allows users to find 
+NGOs by name, city, or keyword, along with category -based filtering to narrow down results. 
+Each NGO card displays essential details such as the NGO name, short descriptio n, contact 
+phone number, and email address. By making this information openly accessible, the directory 
+enhances transparency and donor confidence. The NGO Directory is implemented using 
+reusable React components and optimized Supabase queries, ensuring ef ficient performance 
+and smooth navigation within the single -page application architecture.  
+ 
+ 
+Figure5.10 : NGO  Needs Board  
+The NGO Needs Board is a core functional module of the ReliefConnect application that 
+enables donors to directly view and respond to r equirements posted by registered NGOs. This 
+page dynamically retrieves active needs from the ngo_needs table in the Supabase PostgreSQL 
+database and displays them in real time. Each need is presented as a structured card containing 
+details such as item nam e, associated NGO, category, quantity, and urgency level. Users can 
+search and filter needs based on keywords, category, and urgency, allowing them to easily 
+identify relevant donation opportunities. The “Donate This ” action initiates the donation 
+workflow , ensuring a transparent and need -based donation process within the platform . 
+
+
+=== PAGE {} ===
+
+10
+ 
+ 
+Figure:   5. 11 About Us Page Implementation  
+ 
+The About Us page in the ReliefConnect  application is designed to communicate the vision, 
+mission, and values of the platform in a clear and engaging manner. This page helps users 
+understand the purpose of the system and builds credibility by explaining how ReliefConnect 
+connects donors with v erified NGOs. The page begins with a visually rich banner section titled 
+“About ReliefConnect, ” which briefly explains the goal of creating meaningful and transparent 
+charitable connections. This section is implemented as a React component and styled using  
+Tailwind CSS to maintain visual consistency with the rest of the application.  
+Below the banner, the mission section titled “Connecting Hearts, Transforming Lives ” explains 
+how the platform simplifies the donation process and ensures that contributions rea ch the right 
+beneficiaries. This content directly reflects the project ’s objective of bridging the gap between 
+donors and NGOs through a transparent digital system. The page also includes a values section 
+highlighting compassion, community, transparency, a nd impact, which aligns with core system 
+features such as donation tracking, NGO verification, and accountability. A team section is 
+included to present the contributors behind the platform, reinforcing authenticity and trust. 
+Overall, the About Us page se rves as an informational and trust -building component within the 
+ReliefConnect system.  
+
+
+=== PAGE {} ===
+
+11
+CHAPTER 6  
+TESTING  
+ 
+Testing plays a crucial role in ensuring the reliability, security, and correctness of the 
+ReliefConnect web application. Since the system supports mu ltiple user roles such as donors 
+and NGOs and involves authentication, database interactions, and real -time data updates, a 
+structured testing strategy was followed. Both White Box Testing and Black Box Testing 
+techniques were applied to validate the inter nal logic of the application as well as its overall 
+behavior from the end -user perspective. This combination helped in identifying logical errors, 
+security vulnerabilities, and usability issues, thereby improving the overall quality of the 
+system.  
+6.1 Whit e Box Testing  
+White box testing is a software testing approach in which the internal structure, logic, and 
+source code of the application are fully known to the tester. In the ReliefConnect project, white 
+box testing was carried out by examining React comp onents, Supabase database queries, 
+authentication flows, and role -based access control logic. This testing approach ensured that 
+all execution paths, conditions, and data operations functioned as expected. White box testing 
+was primarily used to detect log ical flaws, data handling issues, and security weaknesses within 
+the application.  
+6.1.1 Unit Testing  
+Unit testing was performed to validate individual components and functions of the application 
+in isolation. In ReliefConnect, unit tests focused on the aut hentication logic to ensure correct 
+behavior during donor and NGO registration, login, logout, and session persistence. Client -side 
+form validation logic was tested to confirm that required fields, password confirmation, and 
+input formats functioned correc tly. Additionally, React state management logic was tested to 
+ensure accurate updates for search filters, donation bucket handling, and dashboard counters.  
+Where used in the project:  
+Unit testing was applied to authentication handlers, registration and log in form components, 
+Supabase client integration files, and reusable utility logic within React components.  
+6.1.2 Integration Testing  
+Integration testing was conducted to verify that different modules of the system work correctly 
+when combined. In the donor  workflow, the complete sequence from donor login to viewing 
+NGO needs, making a donation, and displaying the donation in the donor dashboard was tested. 
+Similarly, the NGO workflow was tested by validating the flow from NGO login to posting a 
+new need, di splaying it on the NGO Needs Board, and receiving donations. Integration testing 
+also ensured smooth communication between the frontend and backend by validating data 
+retrieval and updates from Supabase tables such as ngos, ngo_needs, and donations.  
+ 
+Where  used in the project:  
+
+=== PAGE {} ===
+
+12
+Integration testing covered React page components, Supabase queries, protected routes, and 
+role-based dashboard modules.  
+ 
+6.1.3 Performance Testing  
+Performance testing was carried out to evaluate the responsiveness and efficiency of the system 
+under normal and moderate load conditions. The loading time of the NGO Needs Board was 
+measured while displaying multiple NGO needs simultaneously. Search and f ilter operations 
+were tested to ensure quick response times when filtering needs by category or urgency. The 
+application behavior was also observed when multiple donors and NGOs accessed the platform 
+concurrently.  
+Where used in the project:  
+Performance tes ting focused on the NGO Needs Board, NGO Directory page, dashboard 
+summary components, and Supabase query execution.  
+6.1.4 Security Testing  
+Security testing was conducted to ensure data protection and prevent unauthorized access. 
+Authentication security wa s tested to confirm that unauthenticated users could not access donor 
+or NGO dashboards. Row -Level Security (RLS) policies were verified to ensure that donors 
+could view only their own donation records and NGOs could manage only their posted needs. 
+Input v alidation testing was also performed to prevent malicious inputs such as script injection 
+in form fields.  
+Where used in the project:  
+Security testing was applied to Supabase RLS policies, authentication workflows, protected 
+routes, and database access logi c. 
+6.2 Black Box Testing  
+Black box testing is a testing technique in which the internal code and logic of the application 
+are not visible to the tester. The system is tested purely from the user ’s perspective by 
+interacting with the user interface and obse rving outputs. In the ReliefConnect project, black 
+box testing was used to validate overall functionality, system behavior, and end -to-end 
+workflows without considering internal implementation details.  
+6.2.1 Functional Testing  
+Functional testing was perfor med to ensure that all features of the application work according 
+to the specified requirements. This included testing donor and NGO registration and login using 
+valid and invalid credentials, verifying the donation workflow from selecting an NGO need to 
+confirming a donation, and ensuring that dashboards correctly display information such as 
+donation history and posted needs.  
+Where used in the project:  
+Functional testing covered the complete system flow from user interface interaction to backend 
+response.  
+
+=== PAGE {} ===
+
+13
+6.2.2 System Testing  
+System testing was conducted on the fully integrated application to validate its behavior in a 
+deployed environment. The ReliefConnect platform was tested to ensure smooth navigation, 
+proper data loading, and stable performance across all modules. Navigation between major 
+pages such as Home, NGO Directory, NGO Needs, Dashboards, and About Us was verified.  
+Where used in the project:  
+System testing was performed on the live deployed frontend connected to Supabase backend 
+services.  
+6.2.3 U I/UX Testing  
+UI/UX testing was carried out to evaluate the usability and visual consistency of the 
+application. The responsiveness of the layout was tested on different screen sizes to ensure 
+compatibility with desktop and mobile devices. Forms were tested  for clarity, readability, and 
+error message visibility. Navigation elements such as the header, footer, and menus were tested 
+to ensure consistent behavior across all pages.  
+Where used in the project:  
+UI/UX testing covered all user -facing pages including Home, Login, Registration, Donor 
+Dashboard, NGO Dashboard, NGO Directory, and NGO Needs pages.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PAGE {} ===
+
+14
+ 
+ 
+Figure Donor Login — session and username persistence  
+The donor login flow successfully authenticates users via Supabase  Auth and hydrates their 
+profile into the application state; after login the donor ’s name appears in the header and the 
+donor dashboard is accessible. Behind the scenes the system creates an auth.users entry and 
+writes donor metadata into the profiles tabl e (linked by the user UUID). The front -end uses the 
+Supabase client to read that profile on each load, so session tokens persist the login across page 
+reloads and the stored username is used throughout the UI (header, donation forms, and 
+dashboard). You ca n verify persistence by checking the profiles and auth.users tables in your 
+Supabase project after a login event.  
+ 
+Figure:  NGO Login — role recognition and NGO record storage  
+ 
+NGO authentication uses the same Supabase Auth flow but additionally maps the a uthenticated 
+user to an NGO record so the application can apply NGO -specific routes and UI. Once an NGO 
+logs in, the app retrieves NGO details (from the ngos table or profiles with an NGO role) and 
+renders the NGO dashboard, confirming correct role resolut ion. The presence of the NGO name 
+and dashboard components indicates the system stores NGO metadata and enforces role -aware 
+access; you can confirm this by inspecting the ngos table to ensure the NGO entry is linked to 
+the corresponding auth.users UUID.  
+ 
+
+
+=== PAGE {} ===
+
+15
+ 
+Donation Bucket — capture of all items and donor details  
+The Donation Bucket collects every required field a donor provides: item name and category, 
+quantity, selected recipient NGO, and donor contact details (name, email, phone, location, 
+preferred date,  and optional message). When the donor submits, the front -end assembles a 
+donation object and writes it to the donations table in Supabase, referencing the donor UUID 
+and the selected NGO (and ngo_need if applicable). This ensures that each donation record  
+contains complete item details and donor information. To validate, submit a test donation and 
+inspect the donations row to confirm fields such as donor_id, ngo_id, items, quantity, date, 
+message, and initial status are stored correctly.  
+
+
+=== PAGE {} ===
+
+16
+ 
+ 
+Figure : Approval Workflow — donation routing to NGO for review  
+Donations are initially created with a status of pending and are surfaced to the recipient NGO ’s 
+incoming donations list for manual review. The NGO can approve or decline each request, and 
+those button  actions update the donation record (for example, status → approved or declined) 
+in Supabase. Role -based checks and Row -Level Security ensure only the intended NGO can 
+view and act on its incoming donations. After an action, the donor ’s dashboard reflects the 
+updated status, enabling end -to-end traceability; you can confirm the approval workflow by 
+checking the donations.status field and observing the change in both NGO and donor views.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CHAPTER 7  
+
+
+=== PAGE {} ===
+
+17
+  RESULTS  
+ 
+ 
+        Figure: Verification of User Records in Supabase Database  
+ 
+To verify that donor and NGO registrations are correctly persisted for ReliefConnect, inspect 
+the Supabase authentication and application tables where user identities are stored. When a 
+user signs up throu gh the front end, Supabase Auth issues a unique user identifier and the 
+frontend stores profile or NGO metadata in the application tables, linking those rows to the 
+auth user UUID. In the results phase confirm that the registered email and display name vis ible 
+in the app header and dashboard match entries in the Supabase console, and that a 
+corresponding profile or NGO row exists with the same UUID and relevant fields (name, 
+contact, created_at, role). This end -to-end verification demonstrates that the sign up and login 
+flows successfully create both authentication records and application -level user records, 
+enabling role -based data access and correct rendering of user -specific pages.  
+ 
+
+
+=== PAGE {} ===
+
+18
+ 
+ 
+ 
+                       Figure Donation Submission Confirmation by Donor  
+When a donor completes the Donation Bucket process in the ReliefConnect application, the 
+system validates all entered details such as selected NGO, item information, quantity, preferred 
+date, and donor contact details. After successful validation, the don ation information is stored 
+in the Supabase backend within the donations table, linked to the authenticated donor ’s user 
+ID. This ensures that each donation request is uniquely associated with the correct donor and 
+NGO and is safely persisted for further p rocessing.  
+Once the donation data is successfully saved, the application immediately displays a 
+confirmation message to the donor indicating that the donation has been submitted successfully 
+and sent to the NGO for review. This confirmation assures the don or that their request has been 
+properly recorded. The donation also becomes visible in the donor ’s dashboard with an initial 
+status marked as Pending , confirming correct data flow from the frontend to the backend 
+storage.  
+ 
+ 
+
+
+=== PAGE {} ===
+
+19
+ 
+ 
+ 
+NGO Approval and Completion of Donations  
+After a donation is submitted by a donor, it appears in the NGO ’s dashboard under the Incoming 
+Donations section. The NGO can view complete donation details including donor information, 
+item description, quantity, and preferred date. Using the  provided actions, the NGO can 
+approve the donation request, which updates the donation status in the Supabase database from 
+Pending  to Approved . This confirms that the system correctly routes donation requests to the 
+intended NGO using role -based access c ontrol.  
+Once the donation process is finalized and the items are received, the NGO marks the donation 
+as Completed . This action updates the donation status in the backend and is immediately 
+reflected in both the NGO dashboard and the donor ’s donation histo ry. This result verifies that 
+the approval workflow, status updates, and real -time synchronization across donor and NGO 
+views function correctly within the ReliefConnect platform.  
+ 
